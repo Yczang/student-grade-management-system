@@ -87,6 +87,18 @@ https://grade-shared.app.workbuddy.host/?sharecode=JHGLO7IV5J
 
 **注意：链接必须携带 `?sharecode=JHGLO7IV5J` 参数，否则接口请求会被拒绝（403）。** 所有人共用同一份数据，教师录入后其他人刷新即可看到最新数据。
 
+### 方式 4：GitHub Pages 静态演示
+
+访问：
+
+```text
+https://yczang.github.io/student-grade-management-system/
+```
+
+这是由仓库根目录 `index.html`（与 `online/index.html` 内容一致）发布的静态页面，无需启动任何后端服务，手机和电脑浏览器都能直接打开。数据保存在各自浏览器的 `localStorage` 中，**不同访问者之间数据不互通**，适合演示界面与功能流程。
+
+> 需要多人共享同一份数据时，请使用上面的「方式 3」。
+
 ---
 
 ## 四、技术架构

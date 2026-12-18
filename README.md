@@ -41,6 +41,7 @@
 
 ```text
 .
+├── index.html           GitHub Pages 入口页（最新版前端，连接共享后端）
 ├── server.c             C 语言 HTTP 服务器源码（含详细中文注释）
 ├── server.exe           Windows 下已编译好的可执行程序
 ├── 启动系统.bat          双击启动本地服务并打开浏览器
@@ -55,9 +56,9 @@
 │   ├── main.py          部署平台入口（与 server.py 内容一致）
 │   └── index.html       共享版网页前端
 ├── online/
-│   └── index.html       单机离线版（数据存浏览器 localStorage）
+│   └── index.html       最新版页面（与根目录 index.html 相同，连接共享后端）
 ├── screenshots/         功能演示截图
-└── build_online.py      由本地前端生成 online/index.html 的构建脚本
+└── build_online.py      早期离线版构建脚本（生成 localStorage 离线页）
 ```
 
 ---
@@ -73,9 +74,9 @@
 
 > 服务需保持运行；关闭命令行窗口或按 `Ctrl + C` 即停止服务。局域网内其他设备可用 `http://<本机IP>:8765` 访问，需放行防火墙 8765 端口。
 
-### 方式 2：单机离线网页版
+### 方式 2：本地打开新版页面
 
-直接用浏览器打开 `online/index.html`。数据保存在浏览器 `localStorage` 中，不上传服务器，适合离线演示。
+直接用浏览器打开 `online/index.html`（与仓库根目录 `index.html` 为同一份文件）。界面与「方式 3」共享版一致，接口指向共享版后端，**需要联网使用**。
 
 ### 方式 3：多人共享在线版
 
@@ -87,7 +88,7 @@ https://grade-shared.app.workbuddy.host/?sharecode=JHGLO7IV5J
 
 **注意：链接必须携带 `?sharecode=JHGLO7IV5J` 参数，否则接口请求会被拒绝（403）。** 所有人共用同一份数据，教师录入后其他人刷新即可看到最新数据。
 
-### 方式 4：GitHub Pages 静态演示
+### 方式 4：GitHub Pages 在线演示（最新版）
 
 访问：
 
@@ -95,9 +96,9 @@ https://grade-shared.app.workbuddy.host/?sharecode=JHGLO7IV5J
 https://yczang.github.io/student-grade-management-system/
 ```
 
-这是由仓库根目录 `index.html`（与 `online/index.html` 内容一致）发布的静态页面，无需启动任何后端服务，手机和电脑浏览器都能直接打开。数据保存在各自浏览器的 `localStorage` 中，**不同访问者之间数据不互通**，适合演示界面与功能流程。
+由仓库根目录 `index.html` 发布，使用与「方式 3」相同的新版前端：教师端/学生端分端登录、30 名学生（学号 20260001~20260030）、成绩分析、学习建议、本地智能助手。页面会自动携带 `sharecode` 调用共享版后端，打开即用，**数据与共享版实时同步**。
 
-> 需要多人共享同一份数据时，请使用上面的「方式 3」。
+> 页面依赖共享版后端在线服务；若后端不可用，页面会提示无法连接服务器。
 
 ---
 
